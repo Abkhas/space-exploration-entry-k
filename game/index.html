@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+TIDEFALL — a space exploration game for make.fun's "Make the best space exploration game".
+
+PITCH: The Pale Tide is swallowing the Kestrel Reach. Captain Mara Venn flies SV GULLWING,
+a gull-winged survey cutter, to rescue who can still be saved before SOL 21. Fuel is short
+(FUEL 51/60) and the tide is not: every leg is a priced choice — KESSLER or EMBERWICK, not
+both — and every rescue is counted. 214 of 300 souls are safe. The rest wait on RIME,
+EMBERWICK and THISTLE while the tide takes a world every few days.
+
+FEATURE CHECKLIST:
+- 8 original worlds, each painted as a place: KESSLER (ringed gas giant, amber bands, 2 moons),
+  NAIAD (teal hurricane, storm eye), VEX (violet storm, lightning), EMBERWICK (lava, glowing
+  cracks), RIME (ice, crevasses), BRINE (already LOST to the tide), DUSK (barren rock, derelict
+  mine), THISTLE (garden world, evac deadline SOL 21).
+- Resource economy with one reconciled state: FUEL, HULL, CREW, SALVAGE, TIDE CHARTS, CONTRACTS,
+  RESCUED — every leg, scan, salvage run and rescue prints its numbers to the same ledger.
+- Two named priced route options per leg: BURN (safe, costs fuel) or RIDE THE TIDE (0 fuel,
+  HULL −18, SALVAGE +60, tide +1 day).
+- A living front: the Pale Tide has taken BRINE and threatens RIME (SOL 17) and EMBERWICK (SOL 19).
+- Scan mode (NAIAD): sweep the hurricane, find the shortcut lane (−4 FUEL/leg), weigh the storm
+  cell (HULL −6 if flown through).
+- Rover mode (EMBERWICK): land (HULL 88 → 76), drive to the beacon, secure the tide crystal.
+- Discovery log: every event lands as a SOL-stamped line; the fresh line pops on the shot that
+  earned it. Win: 300 souls safe on THISTLE. Lose: fuel, hull or time runs out.
+- Deterministic screenshots: ?shot=1 cover (the dilemma) · ?shot=2 NAIAD scan · ?shot=3 EMBERWICK
+  rover · ?shot=4 THISTLE arrival — same seed, same frame, every run.
+
+CONTROLS: 1–8 select a world · ENTER fly to it · T arm/ disarm RIDE THE TIDE · S scan (NAIAD)
+· R deploy rover (EMBERWICK) · ← → / A D drive the rover · ESC leave rover mode · R restart
+after mission over. Click a world to select it; click it again to fly. No network, no sound,
+plain static files: game/index.html and its ES modules.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEFALL — Rescue the Kestrel Reach</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05070f; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="TIDEFALL: fly SV GULLWING through the Kestrel Reach, rescue 300 souls before the Pale Tide takes them"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -450,9 +450,9 @@ export function createRenderer(canvas) {
   }
 
   function drawTitlePanel(state, best) {
-    panel(340, 150, 600, 380, 'rgba(13,21,38,0.96)', '#f2a93b');
-    text('TIDEFALL', 640, 220, 52, '#e8eef7', 'center', 'alphabetic', true);
-    text('THE PALE TIDE IS SWALLOWING THE KESTREL REACH', 640, 258, 16, PALETTE.amber, 'center', 'alphabetic', true);
+    panel(300, 150, 600, 380, '#0d1526', '#f2a93b');
+    text('TIDEFALL', 600, 220, 52, '#e8eef7', 'center', 'alphabetic', true);
+    text('THE PALE TIDE IS SWALLOWING THE KESTREL REACH', 600, 258, 16, PALETTE.amber, 'center', 'alphabetic', true);
     const lines = [
       'Captain Mara Venn flies SV GULLWING to rescue who can',
       'still be saved before SOL 21 — fuel is short, the tide',
@@ -461,22 +461,22 @@ export function createRenderer(canvas) {
     ];
     let y = 300;
     for (const line of lines) {
-      text(line, 640, y, 16, '#c9d4e8', 'center');
+      text(line, 600, y, 16, '#c9d4e8', 'center');
       y += 24;
     }
-    text('1–8 fly to a world · S scan · R rover · T ride the tide', 640, 440, 15, PALETTE.muted, 'center');
-    text('Press ENTER to fly', 640, 486, 20, '#f2c94c', 'center', 'alphabetic', true);
-    if (best > 0) text(`Best rescued: ${best} / 300`, 640, 516, 14, PALETTE.muted, 'center');
+    text('1–8 fly to a world · S scan · R rover · T ride the tide', 600, 440, 15, PALETTE.muted, 'center');
+    text('Press ENTER to fly', 600, 486, 20, '#f2c94c', 'center', 'alphabetic', true);
+    if (best > 0) text(`Best rescued: ${best} / 300`, 600, 516, 14, PALETTE.muted, 'center');
   }
 
   function drawOverPanel(state, best) {
     const saved = state.result === 'saved';
-    panel(340, 190, 600, 300, 'rgba(13,21,38,0.96)', saved ? '#7ec850' : '#ff5470');
-    text(saved ? 'MISSION COMPLETE' : 'THE TIDE TOOK THE REACH', 640, 262, 40, '#e8eef7', 'center', 'alphabetic', true);
-    text(saved ? '300 SOULS SAFE — THISTLE OPENS ITS DOORS' : 'FUEL, HULL OR TIME RAN OUT', 640, 300, 16, saved ? '#7ec850' : '#ff8fa3', 'center', 'alphabetic', true);
-    text(`Rescued ${state.rescued} / 300 · Salvage ${state.salvage} · Charts ${state.charts} / 4`, 640, 348, 16, '#c9d4e8', 'center');
-    text(`Best rescued: ${Math.max(best, state.rescued)} / 300`, 640, 382, 14, PALETTE.muted, 'center');
-    text('Press R to fly again', 640, 436, 18, '#f2c94c', 'center', 'alphabetic', true);
+    panel(300, 190, 600, 300, '#0d1526', saved ? '#7ec850' : '#ff5470');
+    text(saved ? 'MISSION COMPLETE' : 'THE TIDE TOOK THE REACH', 600, 262, 40, '#e8eef7', 'center', 'alphabetic', true);
+    text(saved ? '300 SOULS SAFE — THISTLE OPENS ITS DOORS' : 'FUEL, HULL OR TIME RAN OUT', 600, 300, 16, saved ? '#7ec850' : '#ff8fa3', 'center', 'alphabetic', true);
+    text(`Rescued ${state.rescued} / 300 · Salvage ${state.salvage} · Charts ${state.charts} / 4`, 600, 348, 16, '#c9d4e8', 'center');
+    text(`Best rescued: ${Math.max(best, state.rescued)} / 300`, 600, 382, 14, PALETTE.muted, 'center');
+    text('Press R to fly again', 600, 436, 18, '#f2c94c', 'center', 'alphabetic', true);
   }
 
   /** Paint one frame: the field, then the HUD or a panel for the screen the game is on. */
